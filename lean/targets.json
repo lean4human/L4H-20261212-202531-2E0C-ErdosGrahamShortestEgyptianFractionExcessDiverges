@@ -32,8 +32,8 @@
         "locator": "Section 4, Unit Fractions, p. 35, final paragraph. The family of representations is defined on p. 32.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham recorded the conjecture and credited Erdős and Straus with the earlier two-sided bounds from the solution to Ruderman’s Problem E2232. OpenAI’s short-expansion theorem, also proved in the exposition by Bloom and van Doorn, gives a logarithmic upper bound on the excess via consecutive blocks. The manuscripts by tienxion and by OpenAI Codex with research direction by Jacob Branch report bounds on exceptional cutoffs.",
-        "revision": "edd374515ccaf9bdf8610aa3a5bdfcfe3fa7f520",
-        "sha256": "b21c23b34d07ddec3a94a8df95257a560d56202d3f36d1251818ac24e14417c2"
+        "revision": "2cdc4e657720bc871ce37027f91f81a4c9d4bf4e",
+        "sha256": "5d525ed95c1b3644db2c04b536d7f588d159087dd0686971bc8bf3a9bcbf3abe"
       },
       "state": "preparing",
       "target_digest": "a13bddce966f91033ce587f7734b37b4cec2b7c5c9f97b9fba28b0a55f6727d7"
