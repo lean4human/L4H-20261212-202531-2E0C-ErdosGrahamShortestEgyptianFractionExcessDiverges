@@ -24,6 +24,30 @@
           "value": "该命题要求差值最终达到任意给定的实数阈值。形式化明确了分母下限和项数最小化条件，便于核对分母受限或只对几乎所有下限成立的结果覆盖了哪些情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty tuple sums to zero. At cutoff one, the single denominator one gives a minimum of one. Denominators equal to the cutoff and test cutoffs equal to the eventual starting index are both allowed.",
+        "correspondence": {
+          "conclusion": "For every real threshold there is a positive integer cutoff beyond which the excess reaches that threshold at every integer.",
+          "correspondence": "The five clauses cover the candidate representation, the attained minimum, the inclusive denominator floor, the real subtraction, and the eventual inequality. The threshold formulation agrees with the atTop formulation in the fixed Formal Conjectures statement.",
+          "definitions": "The target uses a strictly increasing tuple of natural denominators whose reciprocal sum is one. The minimum is the natural-number infimum of all attainable lengths.",
+          "hypotheses": "Every cutoff used in the limit is positive, and each denominator is at least that cutoff. The upper range of denominators is unrestricted.",
+          "reviewer": "site-review-3BAVdz2w1NwdSLg1M6gsdPVneKqpnrwMb1tHdH78Fgc",
+          "scope": "The proposition covers the unrestricted pointwise conjecture of Erdős and Graham. Erdős and Straus’s earlier bounds and the later estimates for exceptional cutoffs give context for the question.",
+          "source_statement": "Erdős and Graham define the family of finite reciprocal sums on page 32 and ask on page 35 whether the minimum length minus the stated linear term tends to positive infinity. Bloom’s Erdős Problems lists this as problem 295."
+        },
+        "dependencies": "The interpretation uses the well-ordering of the naturals, harmonic divergence, and the terminating greedy expansion of positive rational remainders. Mathlib supplies the finite sum, natural infimum, real arithmetic and exponential. The target has the same feasible set as the fixed Formal Conjectures statement.",
+        "domains": "Tuple indices and lengths are finite natural-number data. Cutoffs and denominators are positive integers wherever the limit tests the minimum. The reciprocal sums, the excess, and its thresholds are real.",
+        "evidence": {
+          "audit_sha256": "cd43807f16db0487c432c45d4fcf1d05a3d578177278107a2d929c9a232cfffd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc46930845c3c910340adb7e78406307856de14cbc867866396ccfa04f248b2b"
+        },
+        "nonvacuity": "For any positive cutoff, take the first consecutive harmonic sum that reaches or exceeds one. If it reaches one exactly, it is a witness. Otherwise drop its last term and greedily expand the positive rational remainder. The remainder is smaller than the reciprocal of the last denominator, so every added denominator is larger than that denominator. The greedy step strictly decreases the reduced numerator until the remainder vanishes. The resulting nonempty set of lengths has an attained natural minimum.",
+        "preparer": "site-publication-2cdc4e657720bc871ce37027f91f81a4c9d4bf4e",
+        "reviewer": "site-review-3BAVdz2w1NwdSLg1M6gsdPVneKqpnrwMb1tHdH78Fgc",
+        "source_sha256": "5d525ed95c1b3644db2c04b536d7f588d159087dd0686971bc8bf3a9bcbf3abe",
+        "target_digest": "a13bddce966f91033ce587f7734b37b4cec2b7c5c9f97b9fba28b0a55f6727d7"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "2cdc4e657720bc871ce37027f91f81a4c9d4bf4e",
         "sha256": "5d525ed95c1b3644db2c04b536d7f588d159087dd0686971bc8bf3a9bcbf3abe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a13bddce966f91033ce587f7734b37b4cec2b7c5c9f97b9fba28b0a55f6727d7"
     }
   }

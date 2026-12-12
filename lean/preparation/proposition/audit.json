@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the sum is zero. Equal denominators violate strict increase.",
+      "clause": "finite-distinct-representation",
+      "conclusion": "The finite sum of real reciprocals is exactly one. Every source list yields such a tuple, and every such tuple yields a source list.",
+      "definitions": "StrictMono forces the natural denominators to increase strictly. The sum over Finset.univ includes each position exactly once.",
+      "dependencies": "Only the finite index order, the natural denominators, and exact reciprocals in the reals enter this condition.",
+      "hypotheses": "Each denominator meets the inclusive floor. At the positive cutoffs under test each denominator is positive.",
+      "nonvacuity": "Consecutive harmonic terms with a greedy expansion of the remaining rational amount supply a finite tuple at every positive cutoff.",
+      "quantifiers": "For a prospective length, the target asks for one tuple indexed by all positions in Fin k.",
+      "scope_and_credit": "This is the family of distinct unit fraction representations defined by Erdős and Graham on page 32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff one the single denominator one is feasible. The empty sum excludes length zero, so the minimum there is one.",
+      "clause": "minimum-length",
+      "conclusion": "The minimum is attained, and each feasible representation has at least that many terms.",
+      "definitions": "The infimum of a nonempty subset of the naturals is its least member, so shortest is the least attainable length.",
+      "dependencies": "Harmonic divergence and greedy termination give nonemptiness. Well-ordering gives attainment.",
+      "hypotheses": "A positive cutoff fixes the denominator floor for the entire set of candidate lengths.",
+      "nonvacuity": "Harmonic divergence gives a first consecutive block that reaches or crosses one. In the crossing case, deleting the last term leaves a positive rational remainder smaller than that term. The greedy algorithm uses the ceiling of the reciprocal of each remainder as its next denominator. These denominators strictly increase, and each nonzero step reduces the reduced numerator. It therefore terminates and supplies a witness beyond the block.",
+      "quantifiers": "For each positive cutoff the set ranges over every natural length admitting at least one feasible tuple.",
+      "scope_and_credit": "This is the minimum denoted by U with subscript n on page 35 of the book and by k of N in problem 295.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the first denominator is permitted. The eventual statement only tests positive cutoffs.",
+      "clause": "denominator-cutoff",
+      "conclusion": "Every denominator is at least the specified cutoff. The smallest denominator may equal or exceed it, and any larger natural denominator is eligible under the floor condition.",
+      "definitions": "The source bounds the first denominator from below. For an increasing nonempty tuple this is equivalent to bounding every denominator from below.",
+      "dependencies": "The equivalence between the first-denominator floor and the pointwise floor uses strict increase and the exclusion of the empty tuple.",
+      "hypotheses": "The cutoff and denominator types are natural numbers. The positive starting index forces the tested cutoffs and their denominators to be positive.",
+      "nonvacuity": "Applying the existence construction at the next integer gives a feasible tuple whose first denominator is strictly above the given cutoff.",
+      "quantifiers": "The cutoff inequality holds for every tuple index. Each cutoff tested by the conclusion is at least the positive starting index.",
+      "scope_and_credit": "Page 35 uses an inclusive floor for the smallest denominator. The displayed upper ceilings earlier on that page belong to different questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff one the excess is two minus e. Real subtraction retains this negative value.",
+      "clause": "linear-term",
+      "conclusion": "The target subtracts the product of e minus one and the cutoff from the real minimum length.",
+      "definitions": "The target casts the shortest length and the cutoff to the reals. Real.exp at one is the constant e.",
+      "dependencies": "This expression uses the attained minimum and real coercions, multiplication, subtraction, and exponentiation through Real.exp.",
+      "hypotheses": "The length is the minimum for the same cutoff that appears in the product.",
+      "nonvacuity": "The minimum exists at every positive cutoff, so the excess is a finite real number at every tested cutoff.",
+      "quantifiers": "For each tested cutoff the same real coefficient multiplies that cutoff.",
+      "scope_and_credit": "Erdős and Graham use this coefficient and sign on page 35. Their historical bounds estimate this same excess.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail includes the starting index itself. The finite initial segment can be discarded.",
+      "clause": "positive-infinite-limit",
+      "conclusion": "Every fixed real threshold is eventually a lower bound for the excess. A disproof gives one real threshold with arbitrarily large cutoffs strictly below it.",
+      "definitions": "This eventual threshold condition is convergence to positive infinity on the positive integers. Taking the threshold one unit higher recovers the strict inequality convention.",
+      "dependencies": "The argument uses the ordinary order on the naturals and reals. Restricting to positive naturals leaves the atTop limit unchanged.",
+      "hypotheses": "The starting index may depend on the threshold. The inequality must hold throughout the resulting integer tail.",
+      "nonvacuity": "Every positive natural starting index has arbitrarily large natural successors, and the minimum exists at each of them.",
+      "quantifiers": "For every real threshold there is a positive natural starting index. The inequality then holds for every natural cutoff at least that index.",
+      "scope_and_credit": "Page 35 asks for pointwise eventual divergence. The exceptional-cutoff estimates reported by tienxion and by OpenAI Codex with Jacob Branch allow sparse exceptions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc46930845c3c910340adb7e78406307856de14cbc867866396ccfa04f248b2b",
+  "repository": "lean4human/L4H-20261212-202531-2E0C-ErdosGrahamShortestEgyptianFractionExcessDiverges",
+  "reviewer_operation": "site-review-3BAVdz2w1NwdSLg1M6gsdPVneKqpnrwMb1tHdH78Fgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed page 32 defines finite increasing positive denominator lists with reciprocal sum one. The final paragraph on printed page 35 minimizes their lengths with the smallest denominator at least the cutoff. It subtracts the product of the cutoff and e minus one and conjectures convergence to positive infinity. The Erdős Problems entry gives the same three ingredients. The target covers each ingredient, and the five clauses account for the entire question. The fixed Formal Conjectures statement uses the same minimum and expresses the limit with atTop.",
+  "source_digest": "5d525ed95c1b3644db2c04b536d7f588d159087dd0686971bc8bf3a9bcbf3abe",
+  "target_id": "proposition"
+}
